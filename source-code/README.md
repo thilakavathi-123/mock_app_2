@@ -16,8 +16,8 @@
 - Users seeking an accessible, clutter-free disaster safety reference
 
 ## Application Features
-- **Home Dashboard (`HomeScreen.kt`)**: Logo, welcome section, daily safety flashcard, disaster categories, preparedness shortcuts, static emergency guidance, and search shortcut.
-- **Disaster Categories (`DisasterGuidesData.kt`, `DisasterDetailScreen.kt`)**: 8 categories — Flood, Earthquake, Cyclone, Tsunami, Landslide, Wildfire, Drought, Industrial & Chemical Accidents — with definition, causes, warning signs, impacts, prevention, and before/during/after instructions sourced from **India's NDMA & NDRF, WHO, and the Red Cross**.
+- **Home Dashboard (`HomeScreen.kt`)**: Logo, welcome section, daily safety flashcard, disaster categories, preparedness shortcuts, Emergency Contacts & SOS Assistance quick actions, static emergency guidance, and search shortcut.
+- **Disaster Categories (`DisasterGuidesData.kt`, `DisasterDetailScreen.kt`)**: 8 categories — Flood, Earthquake, Cyclone, Tsunami, Landslide, Wildfire, Drought, Industrial & Chemical Accidents — with definition, causes, warning signs, impacts, prevention, before/during/after instructions, **bookmark toggle with haptic feedback**, and **native Android sharing** (`Intent.ACTION_SEND`), sourced from **India's NDMA & NDRF, WHO, and the Red Cross**.
 - **Interactive Flashcard System (`FlashcardsData.kt`, `InteractiveFlashcardsScreen.kt`)**: 16 offline flashcards (2 per category) with flip, next, previous, random, category filter, progress indicator, mark as learned, and learned-only review mode.
 - **Safety Preparation Guides (`PreparationGuidesData.kt`, `SafetyPreparationGuidesScreen.kt`)**: 10 expandable guides (family planning, contacts, first-aid kit, food/water storage, documents, evacuation, go-bag, electrical safety, fire safety, personal safety).
 - **Offline Search (`SearchContentScreen.kt`)**: Searches categories, flashcards, preparation guides, and emergency instructions with empty-query and no-match handling.
@@ -40,7 +40,7 @@ MVVM + unidirectional data flow (`source-code/app/src/main/java/com/discard/app/
 - `data/` — Offline data sources and repositories (`DiscardRepository`, `DisasterReportRepository`, `DisasterGuidesData`, `FlashcardsData`, `PreparationGuidesData`).
 - `di/` — Lightweight `AppContainer` attached to `DiscardApplication`.
 - `viewmodel/` — `DiscardViewModel` exposing `StateFlow<DiscardUiState>`.
-- `ui/theme/` — Material 3 palette (`DarkNavy`, `EmergencyRed`, `SafetyOrange`, `SafetyGreen`, light & dark schemes) and typography.
+- `ui/theme/` — Material 3 palette (`DeepNavy` `#10243A`, `DarkNavyBackground` `#0B1420`, `EmergencyRed` `#D9363E`, `SafetyOrange` `#F28C28`, `Teal` `#168C88`, `SafetyGreen` `#2E9D68`, `LightBackground` `#F4F7FA`, light & dark schemes) and typography.
 - `ui/components/` — Reusable UI building blocks.
 - `ui/navigation/` — `DiscardRoute` sealed routes and `DiscardNavHost`.
 - `ui/screens/` — Feature screens.

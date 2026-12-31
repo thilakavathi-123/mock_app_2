@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -41,6 +43,7 @@ fun DiscardNavHost(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     val showBottomBar = bottomNavRoutes.any { it.route == currentRoute }
+    val bookmarkedGuideIds by viewModel.bookmarkedGuideIds.collectAsState()
 
     val navItems = bottomNavRoutes.mapNotNull { route ->
         route.icon?.let { BottomNavItem(route.route, route.label, it) }
@@ -81,6 +84,12 @@ fun DiscardNavHost(
                     },
                     onOpenChecklist = { navController.navigate(DiscardRoute.Checklist.route) },
                     onOpenSearch = { navController.navigate(DiscardRoute.Search.route) },
+                    onOpenEmergencyContacts = {
+                        navController.navigate(DiscardRoute.EmergencyContacts.route)
+                    },
+                    onOpenSos = {
+                        navController.navigate(DiscardRoute.Sos.route)
+                    },
                     onOpenDisaster = { id ->
                         navController.navigate(DiscardRoute.DisasterDetail.createRoute(id))
                     }
@@ -100,9 +109,14 @@ fun DiscardNavHost(
                 val id = backStackEntry.arguments?.getString("disasterId") ?: ""
                 val guide = DisasterGuidesData.findById(id)
                 if (guide != null) {
+                    LaunchedEffect(id) {
+                        viewModel.recordGuideViewed(id)
+                    }
                     DisasterDetailScreen(
                         guide = guide,
-                        onBack = { navController.popBackStack() }
+                        onBack = { navController.popBackStack() },
+                        isBookmarked = id in bookmarkedGuideIds,
+                        onToggleBookmark = { viewModel.toggleBookmark(id) }
                     )
                 }
             }

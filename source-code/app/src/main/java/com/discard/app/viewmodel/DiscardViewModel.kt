@@ -30,6 +30,15 @@ class DiscardViewModel(
     private val _selectedCategory = MutableStateFlow<DiscardCategory?>(null)
     val selectedCategory: StateFlow<DiscardCategory?> = _selectedCategory.asStateFlow()
 
+    private val _bookmarkedGuideIds = MutableStateFlow<Set<String>>(emptySet())
+    val bookmarkedGuideIds: StateFlow<Set<String>> = _bookmarkedGuideIds.asStateFlow()
+
+    private val _recentlyViewedGuideIds = MutableStateFlow<List<String>>(emptyList())
+    val recentlyViewedGuideIds: StateFlow<List<String>> = _recentlyViewedGuideIds.asStateFlow()
+
+    private val _flashcardsReviewedCount = MutableStateFlow(0)
+    val flashcardsReviewedCount: StateFlow<Int> = _flashcardsReviewedCount.asStateFlow()
+
     val uiState: StateFlow<DiscardUiState> = combine(
         repository.items,
         _selectedCategory
@@ -64,6 +73,24 @@ class DiscardViewModel(
 
     fun clearResolved() {
         repository.clearResolved()
+    }
+
+    fun toggleBookmark(guideId: String) {
+        val current = _bookmarkedGuideIds.value
+        _bookmarkedGuideIds.value = if (guideId in current) {
+            current - guideId
+        } else {
+            current + guideId
+        }
+    }
+
+    fun recordGuideViewed(guideId: String) {
+        val updated = listOf(guideId) + _recentlyViewedGuideIds.value.filterNot { it == guideId }
+        _recentlyViewedGuideIds.value = updated.take(5)
+    }
+
+    fun incrementFlashcardsReviewed() {
+        _flashcardsReviewedCount.value += 1
     }
 
     companion object {

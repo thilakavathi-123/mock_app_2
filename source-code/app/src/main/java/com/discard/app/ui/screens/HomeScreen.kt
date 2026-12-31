@@ -15,11 +15,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.Call
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.MedicalServices
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -43,6 +45,7 @@ import com.discard.app.ui.components.FlashcardCard
 import com.discard.app.ui.theme.EmergencyRed
 import com.discard.app.ui.theme.SafetyGreen
 import com.discard.app.ui.theme.SafetyOrange
+import com.discard.app.ui.theme.Teal
 
 @Composable
 fun HomeScreen(
@@ -52,6 +55,8 @@ fun HomeScreen(
     onOpenEmergencyInstructions: () -> Unit,
     onOpenChecklist: () -> Unit,
     onOpenSearch: () -> Unit,
+    onOpenEmergencyContacts: () -> Unit = {},
+    onOpenSos: () -> Unit = {},
     onOpenDisaster: (String) -> Unit = {}
 ) {
     var dailyCardRevealed by remember { mutableStateOf(false) }
@@ -247,6 +252,26 @@ fun HomeScreen(
                 icon = Icons.Outlined.Checklist,
                 accentColor = SafetyGreen,
                 onClick = onOpenChecklist
+            )
+        }
+
+        item {
+            DisasterCategoryCard(
+                title = "Emergency Contacts",
+                subtitle = "Quick-dial national and local helpline numbers",
+                icon = Icons.Outlined.Call,
+                accentColor = Teal,
+                onClick = onOpenEmergencyContacts
+            )
+        }
+
+        item {
+            DisasterCategoryCard(
+                title = "SOS Assistance",
+                subtitle = "Immediate offline crisis steps and direct dialer shortcut",
+                icon = Icons.Outlined.Warning,
+                accentColor = EmergencyRed,
+                onClick = onOpenSos
             )
         }
     }
