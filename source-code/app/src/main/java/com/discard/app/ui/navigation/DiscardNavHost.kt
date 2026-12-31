@@ -19,6 +19,7 @@ import com.discard.app.ui.components.DiscardBottomBar
 import com.discard.app.ui.screens.AddItemScreen
 import com.discard.app.ui.screens.DisasterDetailScreen
 import com.discard.app.ui.screens.DisasterReportsScreen
+import com.discard.app.ui.screens.EmergencyContactsScreen
 import com.discard.app.ui.screens.EmergencyInstructionsScreen
 import com.discard.app.ui.screens.HistoryScreen
 import com.discard.app.ui.screens.HomeScreen
@@ -27,6 +28,7 @@ import com.discard.app.ui.screens.LearnDisastersScreen
 import com.discard.app.ui.screens.SafetyPreparationGuidesScreen
 import com.discard.app.ui.screens.SearchContentScreen
 import com.discard.app.ui.screens.SettingsScreen
+import com.discard.app.ui.screens.SosAssistanceScreen
 import com.discard.app.viewmodel.DiscardViewModel
 
 @Composable
@@ -125,6 +127,12 @@ fun DiscardNavHost(
             }
             composable(DiscardRoute.Reports.route) {
                 DisasterReportsScreen()
+            }
+            composable(DiscardRoute.EmergencyContacts.route) {
+                EmergencyContactsScreen()
+            }
+            composable(DiscardRoute.Sos.route) {
+                SosAssistanceScreen()
             }
             composable(DiscardRoute.Settings.route) {
                 SettingsScreen(
