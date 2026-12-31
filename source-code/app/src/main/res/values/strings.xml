@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">DISCARD</string>
-    <string name="tagline">Let go of clutter, one decision at a time.</string>
+    <string name="tagline">Disaster Safety &amp; Preparedness</string>
+    <string name="cd_app_logo">DISCARD logo</string>
+    <string name="cd_search">Search safety topics</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_emergency_warning">Emergency warning</string>
 </resources>
