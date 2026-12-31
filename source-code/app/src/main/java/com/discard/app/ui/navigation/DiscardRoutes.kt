@@ -20,6 +20,8 @@ sealed class DiscardRoute(val route: String, val label: String, val icon: ImageV
     data object EmergencyInstructions : DiscardRoute("emergency_instructions", "Emergency Instructions")
     data object Search : DiscardRoute("search", "Search")
     data object Reports : DiscardRoute("reports", "Local Reports")
+    data object EmergencyContacts : DiscardRoute("emergency_contacts", "Emergency Contacts")
+    data object Sos : DiscardRoute("sos", "SOS Assistance")
     data object AddItem : DiscardRoute("add_item", "Add Task")
     data object DisasterDetail : DiscardRoute("disaster_detail/{disasterId}", "Disaster Guide") {
         fun createRoute(disasterId: String): String = "disaster_detail/$disasterId"
